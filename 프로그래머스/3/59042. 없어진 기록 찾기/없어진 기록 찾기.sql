@@ -1,7 +1,7 @@
 -- 코드를 입력하세요
 SELECT ao.ANIMAL_ID, ao.NAME
-from ANIMAL_OUTS ao
-left join ANIMAL_INS ai
+FROM ANIMAL_OUTS ao
+LEFT OUTER JOIN ANIMAL_INS ai
 on ao.ANIMAL_ID = ai.ANIMAL_ID
-where ai.ANIMAL_ID is null
-GROUP BY ANIMAL_ID
+where ao.ANIMAL_ID not in (select ANIMAL_ID FROM ANIMAL_INS)
+ORDER BY ao.ANIMAL_ID ASC
