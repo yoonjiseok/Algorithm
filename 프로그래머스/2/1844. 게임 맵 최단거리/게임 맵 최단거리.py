@@ -1,31 +1,33 @@
 from collections import deque
 def solution(maps):
-    n = len(maps)
-    m = len(maps[0])
+    answer = 0
     
-    v = [[0] * m for _ in range(n)]
+    v = [[0] * len(maps[0]) for _ in range(len(maps))]
     
-    
-    def bfs(st,si,et,ei):
+    def bfs(x,y):
         q = deque()
-        q.append((st,si))
-        v[st][si] = 1
+        q.append((x,y))
+        
+        v[x][y] = 1
         
         while q:
-            x,y = q.popleft()
-            if x == et and y == ei:
-                    return v[x][y]
+            x,y  = q.popleft()
             
-            for dx,dy in (-1,0),(1,0),(0,1),(0,-1):
-                nx,ny = x+dx,y+dy
+        
+            for dx,dy in (-1,0), (1,0), (0,1), (0,-1):
+                nx = dx + x
+                ny = dy + y
                 
-                
-                
-                if(0<=nx<=et and 0<=ny<=ei and v[nx][ny] == 0 and maps[nx][ny] == 1):
+                if (0<=nx<len(maps) and 0<=ny<len(maps[0]) and v[nx][ny] == 0 and maps[nx][ny] == 1):
                     q.append((nx,ny))
                     v[nx][ny] = v[x][y] + 1
-                    
-        return -1
     
-    return(bfs(0,0,n-1,m-1))
+        return v[-1][-1]
+    
+    X = bfs(0,0)
+    
+    if X == 0:
+        return -1
+    else:
+        return X
     
