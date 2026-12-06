@@ -1,30 +1,26 @@
 from collections import deque
 def solution(numbers, target):
+    answer = 0
     
-    def bfs(st):
+    def bfs(X):
         q = deque()
-        idx = 0
+        q.append((X,0))
         cnt = 0
-        q.append((st,idx))
-        q.append((-st, idx))
-        
         while q:
-            x,idx = q.popleft()
+            x, idx = q.popleft()
             
-            if idx == len(numbers) - 1:
+            if x == target and idx == len(numbers) - 1:
+                cnt +=1
+            
+            if idx < len(numbers) - 1:
+                q.append((x + numbers[idx+1], idx+1))
+                q.append((x - numbers[idx+1], idx+1))
                 
-                if x == target:
-                    cnt +=1
-            
-            if idx < len(numbers) -1:
-                for dx in (numbers[idx+1]) , -(numbers[idx+1]):
-                    nx = dx + x
-                    
-                    q.append((nx,idx+1))
         return cnt
+        
+    v = [0] * len(numbers)
     
+    answer += bfs(numbers[0])
+    answer += bfs(-numbers[0])
     
-    
-    return bfs(numbers[0])
-    
-    
+    return answer
